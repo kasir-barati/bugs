@@ -5,6 +5,7 @@ export function NoteList({ notes }) {
   const savedKeys = notes.map((note) => note.id);
   const [order, setOrder] = useState(savedKeys);
 
+  // Removing this useEffect causes your other sessions from missing updates on other devices!
   useEffect(() => {
     setOrder(savedKeys);
   }, [savedKeys.join("|")]);
