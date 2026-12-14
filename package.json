@@ -1,0 +1,10 @@
+{
+  "name": "oxfmt-jsdoc-example-fence",
+  "private": true,
+  "scripts": {
+    "format": "oxfmt index.ts"
+  },
+  "devDependencies": {
+    "oxfmt": "0.82.0"
+  }
+}
