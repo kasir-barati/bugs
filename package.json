@@ -1,11 +1,11 @@
 {
-  "name": "react-effect-dependencies-new-array",
+  "name": "react-effect-runs-too-late",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.20.0",
   "scripts": {
     "dev": "vite",
-    "lint": "oxlint --react-plugin -D react/exhaustive-effect-dependencies src"
+    "lint": "oxlint --react-plugin -D react/set-state-in-effect src"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
-import { saveOrder } from "./server.js";
 
 export function NoteList({ notes }) {
   const savedKeys = notes.map((note) => note.id);
   const [order, setOrder] = useState(savedKeys);
 
-  // Removing this useEffect causes your other sessions from missing updates on other devices!
   useEffect(() => {
     setOrder(savedKeys);
   }, [savedKeys.join("|")]);
@@ -46,8 +44,6 @@ export function NoteList({ notes }) {
           </li>
         ))}
       </ul>
-
-      <button onClick={() => saveOrder(order)}>Save</button>
     </>
   );
 }

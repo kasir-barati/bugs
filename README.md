@@ -1,4 +1,4 @@
-# useEffect: a new array is not a new value
+# useEffect runs too late to fix your state
 
 ```bash
 pnpm install
@@ -6,31 +6,15 @@ pnpm dev
 pnpm lint
 ```
 
-Try these in `src/NoteList.jsx`:
+1. Press "Delete "Eggs" on your phone": the page crashes with `TypeError: can't access property "text", notes.find(...) is undefined`.
+2. `order` still has the deleted note, but `notes` does not. The effect that resets `order` runs after the render that crashed.
 
-1. As is: it works, but lint reports the dependency list.
-2. Use `[savedKeys]` as the dependency list, then press "down": infinite loop.
-3. Remove the effect, then press "Reorder on your phone": the list is out of date.
-4. Fix it.
-
-## Fix
-
-Replace what we have in `src/NoteList.jsx` with:
-
-```ts
-const savedKeys = notes.map((note) => note.id);
-const savedOrder = savedKeys.join("|");
-
-// what you see, up and down buttons change it
-const [order, setOrder] = useState(savedKeys);
-// which saved order your copy was made from
-const [copiedFrom, setCopiedFrom] = useState(savedOrder);
-
-// did the server send a different order since then?
-if (copiedFrom !== savedOrder) {
-  setCopiedFrom(savedOrder);
-  setOrder(savedKeys); // throw away the old copy
-}
-
-// function move and what you were returning stays the same.
-```
+> [!IMPORTANT]
+>
+> The linter does not prevent the crash
+>
+> `pnpm lint` reports `react/set-state-in-effect` on the effect. It is static analysis: it flags the pattern behind the bug (syncing state with props in an effect, which always runs one render too late), **not** the crash itself. The crash happens with or without the linter.
+>
+> Fixing the lint error by resetting `order` during render avoids the crash though.
+>
+> ![lint issue](./lint-report.png)
