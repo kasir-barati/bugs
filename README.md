@@ -22,7 +22,10 @@ const [selectedId, setSelectedId] = useState(null);
 const selected = notes.find((note) => note.id === selectedId);
 
 // ...
-{
-  selected && <p>Selected: {selected.text}</p>;
-}
+return (
+  <>
+    {/* ... */}
+    {selected && <p>Selected: {selected.text}</p>}
+  </>
+);
 ```
