@@ -11,10 +11,10 @@ function App() {
 
   return (
     <>
-      <button onClick={() => setNotes(notes.filter((note) => note.id !== "b"))}>
-        Delete "Eggs" on your phone
-      </button>
       <NoteList notes={notes} />
+      <button onClick={() => setNotes(notes.filter((note) => note.id !== "b"))}>
+        Delete "Eggs"
+      </button>
     </>
   );
 }

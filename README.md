@@ -6,15 +6,23 @@ pnpm dev
 pnpm lint
 ```
 
-1. Press "Delete "Eggs" on your phone": the page crashes with `TypeError: can't access property "text", notes.find(...) is undefined`.
-2. `order` still has the deleted note, but `notes` does not. The effect that resets `order` runs after the render that crashed.
+1. Click "Eggs" to select it, then press `Delete "Eggs"`: the page crashes with `TypeError: can't access property "text", notes.find(...) is undefined`.
+2. `selectedId` still points to the deleted note. The effect that resets it runs after the render that crashed.
 
-> [!IMPORTANT]
->
-> The linter does not prevent the crash
->
-> `pnpm lint` reports `react/set-state-in-effect` on the effect. It is static analysis: it flags the pattern behind the bug (syncing state with props in an effect, which always runs one render too late), **not** the crash itself. The crash happens with or without the linter.
->
-> Fixing the lint error by resetting `order` during render avoids the crash though.
->
-> ![lint issue](./lint-report.png)
+## The linter does not prevent the crash
+
+`pnpm lint` reports `react/set-state-in-effect` on the effect. It is static analysis: it flags the pattern behind the bug (an effect that only sets state, which always runs one render too late), not the crash itself. The crash happens with or without the linter.
+
+## Fix
+
+Do not store what you can derive. Keep only the id and look the note up during render:
+
+```jsx
+const [selectedId, setSelectedId] = useState(null);
+const selected = notes.find((note) => note.id === selectedId);
+
+// ...
+{
+  selected && <p>Selected: {selected.text}</p>;
+}
+```
